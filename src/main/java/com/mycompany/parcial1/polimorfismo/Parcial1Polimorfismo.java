@@ -15,12 +15,9 @@ import Vista.Vista;
 public class Parcial1Polimorfismo  {
     public static void main(String[] args) {
 
-        // Crear las capas del MVC
         Modelo modelo = new Modelo();
         Vista vista = new Vista();
-        Controlador controlador = new Controlador(modelo, vista);
+        Controlador Controlador = new Controlador(modelo, vista);
 
-        // Iniciar el programa
-        controlador.iniciar();
     }
 }
