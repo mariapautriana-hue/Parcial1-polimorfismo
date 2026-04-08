@@ -6,101 +6,99 @@ package Vista;
 import modelo.Estudiante;
 import java.util.ArrayList;
 import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author usuario
  */
 
-
-
 public class Vista extends JFrame {
+
+   private JTextArea areaTexto;
+    private JButton btnRegistrar, btnMostrar, btnSalir;
 
     public Vista() {
         setTitle("Sistema de Estudiantes");
-        setSize(400, 300);
+        setSize(500, 400);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
+
+        areaTexto = new JTextArea();
+        areaTexto.setEditable(false);
+        add(new JScrollPane(areaTexto), BorderLayout.CENTER);
+
+        JPanel panelBotones = new JPanel();
+        panelBotones.setLayout(new GridLayout(1, 3));
+
+        btnRegistrar = new JButton("Registrar");
+        btnMostrar = new JButton("Mostrar");
+        btnSalir = new JButton("Salir");
+
+        panelBotones.add(btnRegistrar);
+        panelBotones.add(btnMostrar);
+        panelBotones.add(btnSalir);
+
+        add(panelBotones, BorderLayout.SOUTH);
+
         setVisible(true);
     }
 
-    public void mostrarMenu() {
-        // No hacemos nada aquí, el menú se muestra en leerOpcion()
+    public void setRegistrarListener(ActionListener listener) {
+        btnRegistrar.addActionListener(listener);
     }
 
-    public int leerOpcion() {
-        String input = JOptionPane.showInputDialog(this,
-            "===== MENÚ =====\n" +
-            "1. Registrar un estudiante\n" +
-            "2. Registrar múltiples estudiantes\n" +
-            "3. Mostrar todos\n" +
-            "4. Filtrar por nota\n" +
-            "5. Incrementar notas\n" +
-            "6. Modificar notas\n" +
-            "7. Salir\n\n" +
-            "Seleccione una opción:"
-        );
-
-        try {
-            return Integer.parseInt(input);
-        } catch (Exception e) {
-            return -1;
-        }
+    public void setMostrarListener(ActionListener listener) {
+        btnMostrar.addActionListener(listener);
     }
 
-    public int pedirNumeroEstudiantes() {
-        return Integer.parseInt(JOptionPane.showInputDialog(this, "Cantidad de estudiantes:"));
+    public void setSalirListener(ActionListener listener) {
+        btnSalir.addActionListener(listener);
     }
 
     public Object[] pedirDatosEstudiante() {
-        int codigo = Integer.parseInt(JOptionPane.showInputDialog(this, "Código (>21000):"));
         String nombre = JOptionPane.showInputDialog(this, "Nombre:");
+        int codigo = Integer.parseInt(JOptionPane.showInputDialog(this, "Código:"));
         double notaD = Double.parseDouble(JOptionPane.showInputDialog(this, "Nota Desarrollo:"));
         double notaM = Double.parseDouble(JOptionPane.showInputDialog(this, "Nota Matemática:"));
 
         return new Object[]{nombre, codigo, notaD, notaM};
     }
 
-    public double pedirNota(String materia) {
-        return Double.parseDouble(JOptionPane.showInputDialog(this, "Nota de " + materia + ":"));
+    public double pedirBono() {
+        return Double.parseDouble(JOptionPane.showInputDialog(this, "Bono:"));
+    }
+
+    public int elegirTipoEstudiante() {
+        String[] opciones = {"Normal", "Con bono"};
+        return JOptionPane.showOptionDialog(
+                this,
+                "Seleccione tipo de estudiante",
+                "Tipo",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.INFORMATION_MESSAGE,
+                null,
+                opciones,
+                opciones[0]
+        );
     }
 
     public void mostrarEstudiantes(ArrayList<Estudiante> estudiantes) {
+        areaTexto.setText("");
+
         if (estudiantes.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "No hay estudiantes");
+            areaTexto.append("No hay estudiantes\n");
             return;
         }
 
-        StringBuilder sb = new StringBuilder();
-        sb.append("===== LISTA DE ESTUDIANTES =====\n\n");
-
         for (Estudiante e : estudiantes) {
-            sb.append(e).append("\n");
+            areaTexto.append(e.toString() + "\n");
         }
-
-        JOptionPane.showMessageDialog(this, sb.toString());
-    }
-
-    public double pedirNotaLimite() {
-        return Double.parseDouble(JOptionPane.showInputDialog(this, "Nota límite:"));
-    }
-
-    public double pedirIncremento() {
-        return Double.parseDouble(JOptionPane.showInputDialog(this, "Incremento:"));
-    }
-
-    public int pedirCodigoModificar() {
-        return Integer.parseInt(JOptionPane.showInputDialog(this, "Código del estudiante:"));
     }
 
     public void mostrarMensaje(String mensaje) {
-        JOptionPane.showMessageDialog(this, mensaje);
-    }
-
-    public void mostrarError(String error) {
-        JOptionPane.showMessageDialog(this, error, "Error", JOptionPane.ERROR_MESSAGE);
-    }
-
-    public void mostrarExito(String mensaje) {
-        JOptionPane.showMessageDialog(this, mensaje, "Éxito", JOptionPane.INFORMATION_MESSAGE);
+        areaTexto.append(mensaje + "\n");
     }
 }
